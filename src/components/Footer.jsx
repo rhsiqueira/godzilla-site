@@ -7,7 +7,7 @@ const Footer = () => (
     <footer className="site-footer">
         <div className="container site-footer__grid">
             <div className="site-footer__brand">
-                <img src="/LogoNome.png" alt={company.name} width="100" height="60" />
+                <img src="/LogoNome-branco.svg" alt={company.name} width="100" height="56" />
                 <p>Coleta e reciclagem de óleo de cozinha usado para restaurantes, lanchonetes, padarias e hotéis.</p>
                 <p>{company.coverage}.</p>
             </div>

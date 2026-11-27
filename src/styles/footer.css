@@ -25,11 +25,10 @@
     max-width: 34ch;
 }
 
-/* O logo é verde-escuro; aqui ele é exibido em branco sobre o fundo escuro. */
+/* Logo branca (vetor) com "COLETA DE ÓLEO" vazado na faixa. */
 .site-footer__brand img {
-    inline-size: 7rem;
+    inline-size: 6.3rem;
     margin-block-end: 0.25rem;
-    filter: brightness(0) invert(1);
 }
 
 .site-footer__title {

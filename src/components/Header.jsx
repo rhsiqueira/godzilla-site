@@ -35,8 +35,8 @@ const Header = () => {
         <header className="site-header">
             <div className="container site-header__inner">
                 <a href="#topo" className="brand" aria-label={`${company.name} — início`}>
-                    <img src="/LogoSimbolo.png" alt="" width="75" height="66" className="brand__symbol" />
-                    <img src="/LogoNome.png" alt="" width="100" height="60" className="brand__name" />
+                    <img src="/LogoSimbolo.svg" alt="" width="60" height="57" className="brand__symbol" />
+                    <img src="/LogoNome.svg" alt="" width="100" height="56" className="brand__name" />
                 </a>
 
                 <button

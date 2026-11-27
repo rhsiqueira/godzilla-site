@@ -8,7 +8,7 @@ const CertificateMockup = () => (
     <figure className="certificate reveal">
         <div className="certificate__paper" aria-hidden="true">
             <div className="certificate__header">
-                <img src="/LogoSimbolo.png" alt="" width="75" height="66" />
+                <img src="/LogoSimbolo.svg" alt="" width="60" height="57" />
                 <div>
                     <strong>Certificado de destinação</strong>
                     <span>Nº GZ-2026-000123</span>
