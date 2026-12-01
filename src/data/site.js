@@ -1,5 +1,5 @@
-// Conteúdo central da landing page: contatos, números e textos das seções.
-// Alterar aqui reflete em toda a página.
+// Conteúdo central do site: contatos, números e textos das seções.
+// Alterar aqui reflete em toda a página (e nos dados para o Google).
 
 const WHATSAPP_NUMBER = '5511946447239';
 
@@ -10,32 +10,34 @@ export const whatsappLink = (message) =>
 export const messages = {
     schedule:
         'Olá! Vim pelo site e quero agendar uma coleta de óleo.\nEmpresa: \nEndereço: \nLitros por mês (aprox.): ',
-    credit: 'Quero saber mais sobre o crédito na Espaço do Gourmet.',
-    pix: 'Olá! Vim pelo site e quero negociar o valor do óleo no Pix.\nLitros por mês (aprox.): ',
-    portal: 'Olá! Quero acesso antecipado ao Portal do Cliente Godzilla.\nEmpresa: ',
-    verify: 'Olá! Quero confirmar se a coleta no meu comércio é da Godzilla.\nEmpresa: \nNome do coletor: ',
+    portal: 'Olá! Sou cliente da Godzilla e quero meu acesso ao Portal do Cliente.\nEmpresa: ',
 };
 
-// Endereço público do site, sem barra no final (ex.: 'https://www.exemplo.com.br').
-// Quando preenchido, o build gera link canônico, sitemap.xml e a imagem de
-// prévia com endereço completo. Ver scripts/prerender.js.
+// Endereço público do site, sem barra no final. Usado no canônico, no
+// sitemap.xml e na imagem de prévia (ver scripts/prerender.js).
 export const siteUrl = 'https://www.godzillacoletadeoleo.com.br';
 
 // Textos usados nos metadados e nos dados estruturados para buscadores.
 export const seo = {
     description:
-        'Coleta de óleo de cozinha usado em São Paulo para restaurantes, lanchonetes, padarias e hotéis. Coleta em até 48h, recipientes grátis, R$ 4 por litro em crédito e certificado de destinação.',
+        'Coleta de óleo de cozinha usado em São Paulo para restaurantes e padarias. Coleta em até 48h, recipientes grátis e pagamento em crédito, Pix ou produtos.',
     topics: [
         'Coleta de óleo de cozinha usado',
         'Reciclagem de óleo vegetal',
         'Compra de óleo de fritura usado',
         'Certificado de destinação de óleo',
+        'Manifesto de Transporte de Resíduos (MTR)',
     ],
 };
 
 export const company = {
     name: 'Godzilla Coleta de Óleo',
-    coverage: 'Toda a capital de São Paulo e cidades do interior',
+    coverage: 'Capital e interior de São Paulo',
+};
+
+export const legal = {
+    cnpj: '70.373.486/0001-99',
+    legalName: '70.373.486 Luis Savio Santos de Siqueira',
 };
 
 export const contact = {
@@ -48,122 +50,60 @@ export const contact = {
     instagramUrl: 'https://www.instagram.com/godzillacoleta?igsh=MXdleTN0enlqN2V4cA==',
 };
 
+export const portalUrl = 'https://portal.godzillacoletadeoleo.com.br';
+
 export const navigation = [
+    { href: '#formas-de-receber', label: 'Formas de receber' },
     { href: '#como-funciona', label: 'Como funciona' },
-    { href: '#espaco-do-gourmet', label: 'Espaço do Gourmet' },
-    { href: '#documentacao', label: 'Documentação' },
     { href: '#portal', label: 'Portal' },
     { href: '#duvidas', label: 'Dúvidas' },
 ];
 
-export const audiences = ['Restaurantes', 'Lanchonetes', 'Padarias', 'Hotéis'];
-
-// Regras comerciais usadas nos textos e no simulador.
-export const credit = {
-    perLiter: 4,
-    minLiters: 50,
-    maxLiters: 1000,
-    defaultLiters: 100,
-};
-
-// Etapas do rastreio ilustrativo exibido no topo da página.
-export const trackingSteps = [
-    'Coleta solicitada',
-    'Coleta agendada',
-    'Óleo coletado',
-    'Certificado emitido',
-    'Crédito liberado',
-];
+export const audiences = ['Restaurantes', 'Padarias', 'Hotéis', 'Redes de food service'];
 
 // `value` numérico ganha animação de contagem; `text` é exibido como está.
 export const stats = [
-    { prefix: '+', value: 12, label: 'anos de mercado' },
-    { prefix: '+', value: 110, label: 'clientes ativos' },
-    { prefix: '+', value: 6, suffix: ' mil', label: 'litros de óleo por mês' },
+    { prefix: '+', value: 110, label: 'comércios atendidos' },
+    { prefix: '+', value: 6, suffix: ' mil', label: 'litros coletados por mês' },
     { value: 48, suffix: 'h', label: 'prazo máximo de coleta' },
-    { text: 'SP', label: 'capital e interior' },
+    { prefix: '+', value: 12, label: 'anos de experiência' },
 ];
 
-export const howItWorks = [
-    {
-        title: 'Você chama no WhatsApp',
-        text: 'Informe seu endereço e o volume aproximado de óleo que seu comércio gera por mês.',
-    },
-    {
-        title: 'Entregamos os recipientes',
-        text: 'As bombonas para armazenar o óleo são fornecidas pela Godzilla, sem custo.',
-    },
-    {
-        title: 'Coletamos em até 48h',
-        text: 'Quando os recipientes estiverem cheios, é só solicitar. Nossa equipe autorizada vai até você.',
-    },
-    {
-        title: 'Você recebe pelo óleo',
-        text: 'Em crédito ou Pix, junto com o certificado de destinação da coleta.',
-    },
-];
-
-export const gourmetBenefits = [
-    {
-        highlight: 'R$ 4',
-        title: 'por litro, valor fixo',
-        text: 'O valor mais alto que você recebe pelo seu óleo usado.',
-    },
-    {
-        highlight: '+9 mil',
-        title: 'itens para o seu comércio',
-        text: 'Utensílios e equipamentos para food service, de panelas a fritadeiras.',
-    },
-    {
-        highlight: 'Oficina',
-        title: 'assistência técnica especializada',
-        text: 'Use o crédito para consertar seus equipamentos em oficina autorizada de grandes marcas.',
-    },
-];
-
-export const creditConditions = [
-    'Sem validade: o crédito não expira.',
-    'Liberado logo após a coleta, com a emissão do certificado.',
-    'Vale para utensílios e para manutenção de equipamentos.',
-    'Mínimo de 50 litros por coleta, ou seja, pelo menos R$ 200 em crédito.',
-];
-
+// As três formas de receber pelo óleo (também viram ofertas nos dados estruturados).
 export const paymentOptions = [
     {
-        id: 'credito',
-        featured: true,
-        tag: 'Rende mais',
-        title: 'Crédito Espaço do Gourmet',
-        value: 'R$ 4/litro',
-        text: 'Valor fixo, sem validade, para utensílios e assistência técnica.',
-        action: 'Quero receber em crédito',
-        message: 'schedule',
+        id: 'espaco-do-gourmet',
+        value: 'R$ 4/L',
+        title: 'Crédito em loja',
+        text: 'Crédito na Espaço do Gourmet, referência em food service, para equipamentos, utensílios e assistência técnica.',
     },
     {
         id: 'pix',
-        title: 'Pix',
-        value: 'A negociar',
-        text: 'Pagamento em dinheiro, com valor negociado conforme o volume coletado.',
-        action: 'Negociar valor',
-        message: 'pix',
+        value: 'Pix',
+        title: 'Pagamento na coleta',
+        text: 'O valor cai na sua conta no momento da coleta, com o comprovante registrado no Portal.',
     },
     {
-        id: 'produto',
-        title: 'Troca por produto',
-        value: 'Sob consulta',
-        text: 'Se preferir, o óleo coletado pode ser trocado por produtos.',
-        action: 'Consultar opções',
-        message: 'schedule',
+        id: 'produtos',
+        value: 'Troca',
+        title: 'Produtos de limpeza',
+        text: 'O óleo usado volta para a sua cozinha como produtos de limpeza, escolhidos no catálogo do Portal.',
     },
 ];
 
-// Caminho do óleo até a destinadora final (Retióleo).
-export const oilJourney = [
-    { title: 'Coleta', text: 'A equipe Godzilla retira o óleo no seu comércio.' },
-    { title: 'Transporte', text: 'O óleo segue para a Retióleo, nossa destinadora final.' },
-    { title: 'Tratamento', text: 'O resíduo é tratado na sede da destinadora.' },
-    { title: 'Novo uso', text: 'Vira biodiesel, massa de vidraceiro e produtos de limpeza.' },
-    { title: 'Certificado', text: 'Você recebe o certificado de destinação da coleta.' },
+export const howItWorks = [
+    { title: 'Agende', text: 'Pelo WhatsApp ou pelo Portal, com o volume aproximado do mês.' },
+    { title: 'Armazene', text: 'Entregamos os recipientes, sem custo.' },
+    { title: 'Coletamos', text: 'Em até 48h, com o coletor confirmado antes.' },
+    { title: 'Receba', text: 'Crédito, Pix ou produtos, e o certificado no Portal.' },
+];
+
+// Módulos do Portal do Cliente em produção.
+export const portalFeatures = [
+    { title: 'Coletas', text: 'Histórico, status e pedido de nova coleta.' },
+    { title: 'Certificados', text: 'Comprovante de destinação de cada coleta.' },
+    { title: 'Ganhos', text: 'Crédito, Pix e produtos recebidos.' },
+    { title: 'Documentos', text: 'Contrato e licenças sempre à mão.' },
 ];
 
 // Dados de exemplo do mockup do Portal do Cliente (ilustrativos).
@@ -179,15 +119,23 @@ export const portalPreview = {
     certificates: [
         { number: 'GZ-2026-000123', date: '10/11/2026', liters: 150 },
         { number: 'GZ-2026-000098', date: '08/10/2026', liters: 120 },
-        { number: 'GZ-2026-000071', date: '05/09/2026', liters: 130 },
     ],
 };
 
-export const portalFeatures = [
-    'Histórico de coletas com data, litros e status',
-    'Certificados de destinação para baixar quando quiser',
-    'Ganhos por crédito e Pix, no mês e no acumulado',
-    'Contrato e documentos sempre à mão',
+// Conformidade: o que acompanha cada coleta.
+export const compliance = [
+    {
+        title: 'Certificado de destinação',
+        text: 'Emitido a cada coleta e disponível no Portal para qualquer fiscalização.',
+    },
+    {
+        title: 'Transporte registrado',
+        text: 'Transportador cadastrado no SIGOR/MTR da CETESB.',
+    },
+    {
+        title: 'Destinação final licenciada',
+        text: 'O óleo vai para uma destinadora licenciada e vira biodiesel e novos produtos.',
+    },
 ];
 
 export const clients = [
@@ -198,57 +146,41 @@ export const clients = [
     '/cliente-5.svg',
 ];
 
-// Como o cliente confirma que a coleta é mesmo da Godzilla (seção de segurança).
-export const safetySteps = [
-    {
-        title: 'Você recebe a confirmação',
-        text: 'Antes de cada coleta, avisamos pelo WhatsApp oficial o dia e o nome do coletor.',
-    },
-    {
-        title: 'Confira na chegada',
-        text: 'Nossos coletores usam o uniforme verde da Godzilla e o veículo identificado com o logo.',
-    },
-    {
-        title: 'Na dúvida, não entregue',
-        text: 'Se alguém aparecer sem aviso, confirme com a gente pelo WhatsApp antes de liberar o óleo.',
-    },
-];
-
 export const faq = [
     {
+        question: 'Como funciona a coleta de óleo de cozinha usado?',
+        answer: 'Você agenda pelo WhatsApp ou pelo Portal, a Godzilla entrega os recipientes sem custo e, quando estiverem cheios, coleta em até 48 horas. Cada coleta gera um certificado de destinação.',
+    },
+    {
+        question: 'Quanto eu recebo pelo óleo?',
+        answer: 'Você escolhe: R$ 4 por litro em crédito na Espaço do Gourmet, Pix no momento da coleta (valor conforme o volume) ou troca por produtos de limpeza. Dá para combinar as opções.',
+    },
+    {
+        question: 'Como funciona o crédito na Espaço do Gourmet?',
+        answer: 'Cada litro gera R$ 4 em crédito, sem validade, para equipamentos, utensílios e assistência técnica. O crédito paga até 50% de cada compra. A loja fica na Av. Washington Luís, 3567, em São Paulo.',
+    },
+    {
         question: 'Tem volume mínimo para a coleta?',
-        answer: 'Sim, o mínimo é de 50 litros por coleta.',
+        answer: 'Sim, 50 litros por coleta.',
     },
     {
         question: 'Quais regiões vocês atendem?',
         answer: 'Toda a capital de São Paulo e cidades do interior do estado.',
     },
     {
-        question: 'Quanto eu recebo pelo óleo?',
-        answer: 'R$ 4 por litro em crédito na Espaço do Gourmet. No Pix, o valor é negociado conforme o volume.',
-    },
-    {
-        question: 'O crédito tem validade?',
-        answer: 'Não. O crédito na Espaço do Gourmet não expira.',
-    },
-    {
-        question: 'Quando o crédito fica disponível?',
-        answer: 'Logo após a coleta. O certificado é emitido e enviado à Espaço do Gourmet, e o crédito já pode ser usado.',
-    },
-    {
         question: 'Preciso comprar os recipientes?',
-        answer: 'Não. A Godzilla fornece as bombonas de armazenamento sem custo.',
-    },
-    {
-        question: 'Em quanto tempo vocês coletam?',
-        answer: 'Em até 48 horas após a solicitação.',
+        answer: 'Não. As bombonas de armazenamento são fornecidas pela Godzilla, sem custo.',
     },
     {
         question: 'Recebo algum documento da coleta?',
-        answer: 'Sim. Toda coleta gera um certificado de destinação, que comprova o destino ambientalmente correto do óleo.',
+        answer: 'Sim. Toda coleta gera um certificado de destinação, que fica disponível no Portal do Cliente.',
     },
     {
-        question: 'Como sei se o contato é mesmo da Godzilla?',
-        answer: 'Nossos únicos canais oficiais são o WhatsApp (11) 94644-7239, o telefone (11) 95758-2806 e o e-mail contato@godzillacoletadeoleo.com.br. Antes de cada coleta, avisamos o nome do coletor pelo WhatsApp oficial.',
+        question: 'O que é o Portal do Cliente?',
+        answer: 'É a área online de cada comércio, com histórico de coletas, certificados, ganhos, contrato e licenças. O acesso é liberado para todos os clientes Godzilla.',
+    },
+    {
+        question: 'Como confirmo que o coletor é da Godzilla?',
+        answer: 'Antes de cada coleta avisamos pelo WhatsApp oficial (11) 94644-7239 o dia e o nome do coletor, que vai uniformizado e em veículo identificado. Na dúvida, fale com a gente antes de entregar o óleo.',
     },
 ];

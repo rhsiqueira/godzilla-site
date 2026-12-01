@@ -1,85 +1,67 @@
 /* ==========================================================================
-   Estilos globais: tokens de design, reset, tipografia e utilitários
-   compartilhados por todas as seções.
+   Base do site: tokens de design, reset, tipografia e componentes comuns.
+   Direção visual: claro, espaçado, títulos leves em duas linhas (a segunda
+   em destaque) e blocos de cor inteiros por seção.
    ========================================================================== */
 
 :root {
-    /* Cores da marca */
-    --ink: #07170b;
-    --green-950: #0b2410;
-    --green-900: #113317;
+    /* Marca */
+    --green-950: #0a2410;
+    --green-900: #0f3016;
     --green-800: #16401c;
-    --green-600: #2b6b34;
-    --green-200: #cdebc9;
-    --green-100: #e7f5e4;
+    --green-700: #1d5225;
+    --green-600: #2a7a35;
+    --green-100: #e4f0e1;
+    --green-50: #f2f7f0;
     --mint: #a5f2a2;
-    --gold-700: #776610;
-    --gold-500: #a68f1f;
-    --gold-300: #e3cf63;
+    --gold: #a68f1f;
 
-    /* Neutros (tema claro) */
+    /* Tema claro */
+    --background: #ffffff;
     --surface: #ffffff;
-    --background: #f6f8f3;
-    --tint: #edf3e8;
-    --text: #1d2a1f;
-    --text-muted: #556357;
-    --border: #dbe4d6;
-    --heading: var(--green-800);
-    --eyebrow: var(--gold-700);
+    --tint: var(--green-50);
+    --text: #4a5a4f;
+    --heading: #10231a;
+    --muted: #6b7a70;
+    --border: #e2e9df;
+    --accent: var(--green-600);
 
     /* Tipografia */
-    --font-heading: 'Space Grotesk', system-ui, sans-serif;
+    --font-heading: 'Manrope', system-ui, sans-serif;
     --font-body: 'Inter', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
     --text-sm: 0.875rem;
     --text-base: 1rem;
-    --text-lg: clamp(1.05rem, 0.98rem + 0.35vw, 1.2rem);
-    --text-xl: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
-    --text-2xl: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
-    --text-3xl: clamp(2.3rem, 1.5rem + 4vw, 4.25rem);
+    --text-lg: clamp(1.05rem, 1rem + 0.25vw, 1.175rem);
+    --text-xl: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
+    --text-2xl: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+    --text-3xl: clamp(2.5rem, 1.6rem + 3.8vw, 4.5rem);
 
-    /* Espaçamento e forma */
-    --gutter: clamp(1rem, 4vw, 2rem);
-    --section-space: clamp(3.5rem, 9vw, 7rem);
-    --content-width: 72rem;
+    /* Espaço e forma */
+    --gutter: clamp(1.25rem, 4vw, 2.5rem);
+    --section-space: clamp(4.5rem, 10vw, 8rem);
+    --content-width: 76rem;
     --radius-sm: 0.5rem;
-    --radius: 1rem;
+    --radius: 0.875rem;
     --radius-lg: 1.5rem;
-    --radius-pill: 999px;
-    --shadow-sm: 0 1px 2px rgb(17 51 23 / 0.06), 0 2px 8px rgb(17 51 23 / 0.06);
-    --shadow: 0 2px 4px rgb(17 51 23 / 0.06), 0 12px 32px rgb(17 51 23 / 0.1);
+    --shadow-sm: 0 1px 2px rgb(16 35 26 / 0.05);
+    --shadow: 0 1px 2px rgb(16 35 26 / 0.04), 0 16px 40px -12px rgb(16 35 26 / 0.16);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
     color-scheme: light;
 }
 
-/* Seções escuras ("painel"): trocam os tokens de cor localmente. */
-.dark {
-    --surface: rgb(255 255 255 / 0.05);
-    --text: rgb(255 255 255 / 0.92);
-    --text-muted: rgb(255 255 255 / 0.68);
-    --border: rgb(255 255 255 / 0.12);
+/* Blocos escuros: trocam os tokens localmente. */
+.section--dark,
+.final-cta {
+    --text: rgb(255 255 255 / 0.78);
     --heading: #ffffff;
-    --eyebrow: var(--mint);
+    --muted: rgb(255 255 255 / 0.6);
+    --border: rgb(255 255 255 / 0.14);
+    --accent: var(--mint);
+    --surface: rgb(255 255 255 / 0.06);
 
-    position: relative;
-    isolation: isolate;
-    background: var(--ink);
+    background: var(--green-900);
     color: var(--text);
-}
-
-/* Grade sutil ao fundo das seções escuras. */
-.dark::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image: linear-gradient(rgb(165 242 162 / 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgb(165 242 162 / 0.06) 1px, transparent 1px);
-    background-size: 3rem 3rem;
-    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 100%);
-    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 100%);
-    pointer-events: none;
 }
 
 /* ---------- Reset ---------- */
@@ -92,13 +74,12 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
 }
 
 body {
     margin: 0;
-    min-height: 100dvh;
     background: var(--background);
     color: var(--text);
     font-family: var(--font-body);
@@ -135,8 +116,6 @@ h2,
 h3,
 h4 {
     font-family: var(--font-heading);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
     color: var(--heading);
     text-wrap: balance;
 }
@@ -156,27 +135,15 @@ a {
     color: inherit;
 }
 
-button,
-input {
-    font: inherit;
-}
-
 button {
+    font: inherit;
     cursor: pointer;
 }
 
-em {
-    font-style: normal;
-}
-
 :focus-visible {
-    outline: 3px solid var(--gold-500);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: var(--radius-sm);
-}
-
-.dark :focus-visible {
-    outline-color: var(--mint);
+    border-radius: 4px;
 }
 
 ::selection {
@@ -199,10 +166,24 @@ em {
     background: var(--tint);
 }
 
-.section__action {
-    display: flex;
-    justify-content: center;
-    margin-block-start: clamp(2rem, 5vw, 3rem);
+/* Duas colunas: texto e imagem. */
+.split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    align-items: center;
+    gap: clamp(3rem, 7vw, 6.5rem);
+}
+
+.split__content {
+    display: grid;
+    gap: clamp(1.75rem, 3vw, 2.5rem);
+    justify-items: start;
+}
+
+@media (min-width: 52rem) {
+    .split--reverse > :first-child {
+        order: 2;
+    }
 }
 
 .skip-link {
@@ -221,139 +202,122 @@ em {
     transform: none;
 }
 
-/* ---------- Título de seção ---------- */
+/* ---------- Tipografia comum ---------- */
+
+.eyebrow {
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.accent {
+    color: var(--accent);
+}
 
 .section-title {
     display: grid;
-    gap: 0.75rem;
+    gap: 1rem;
+}
+
+.section-title--center {
     justify-items: center;
     text-align: center;
 }
 
-.section-title--start {
-    justify-items: start;
-    text-align: start;
-}
-
-.section-title__eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--eyebrow);
-}
-
-.section-title__eyebrow::before {
-    content: '// ';
-    opacity: 0.6;
-}
-
 .section-title__heading {
-    max-width: 22ch;
+    max-width: 18ch;
     font-size: var(--text-2xl);
-    font-weight: 700;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+}
+
+.section-title__heading .accent {
+    display: block;
 }
 
 .section-title__lead {
-    max-width: 58ch;
+    max-width: 46ch;
     font-size: var(--text-lg);
-    color: var(--text-muted);
+    color: var(--text);
 }
 
-/* ---------- Botões ---------- */
+/* ---------- Botões e links ---------- */
 
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    min-height: 3rem;
-    padding: 0.7rem 1.4rem;
-    border: 1.5px solid transparent;
-    border-radius: var(--radius-pill);
+    min-height: 3.25rem;
+    padding: 0.8rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
     font-family: var(--font-heading);
     font-size: var(--text-base);
     font-weight: 600;
     line-height: 1.2;
-    text-align: center;
     text-decoration: none;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s,
-        transform 0.2s var(--ease);
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
-.btn:hover {
-    transform: translateY(-2px);
+.btn svg {
+    transition: translate 0.2s var(--ease);
 }
 
-.btn:active {
-    transform: none;
+.btn:hover svg {
+    translate: 0.2rem 0;
 }
 
 .btn--primary {
     background: var(--green-800);
     color: #fff;
-    box-shadow: var(--shadow-sm);
 }
 
 .btn--primary:hover {
-    background: var(--green-600);
-    box-shadow: var(--shadow);
+    background: var(--green-700);
 }
 
-/* Destaque em verde menta, para fundos escuros. */
-.btn--accent {
-    background: var(--mint);
-    color: var(--green-950);
-    box-shadow: 0 0 0 0 rgb(165 242 162 / 0.4);
+.btn--light {
+    background: #fff;
+    color: var(--green-900);
 }
 
-.btn--accent:hover {
-    background: #c3f8c1;
-    box-shadow: 0 0 2rem 0 rgb(165 242 162 / 0.35);
+.btn--light:hover {
+    background: var(--green-100);
 }
 
-.btn--outline {
-    border-color: var(--border);
-    color: var(--text);
+.btn--sm {
+    min-height: 2.75rem;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.95rem;
 }
 
-.btn--outline:hover {
-    border-color: currentColor;
+.link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--heading);
+    text-decoration: none;
 }
 
-.btn--ghost {
-    border-color: var(--border);
-    background: var(--surface);
-    color: var(--green-800);
+.link-arrow svg {
+    color: var(--accent);
+    transition: translate 0.2s var(--ease);
 }
 
-.btn--ghost:hover {
-    border-color: var(--green-800);
+.link-arrow:hover svg {
+    translate: 0.25rem 0;
 }
 
-/* ---------- Elementos compartilhados ---------- */
-
-.check-list {
-    display: grid;
-    gap: 0.75rem;
-}
-
-.check-list li {
+.actions {
     display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-}
-
-.check-list svg {
-    flex: none;
-    margin-block-start: 0.35rem;
-    font-size: 0.85rem;
-    color: var(--mint);
-}
-
-.gold {
-    color: var(--gold-300);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
 }
 
 /* Botão flutuante de WhatsApp (somente no celular). */
@@ -375,33 +339,30 @@ em {
         background: #1fa855;
         color: #fff;
         font-size: 1.75rem;
-        box-shadow: 0 6px 20px rgb(0 0 0 / 0.3);
+        box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
     }
 }
 
-/* ---------- Animações ---------- */
+/* ---------- Movimento ---------- */
 
-@keyframes reveal {
+@keyframes rise {
     from {
         opacity: 0;
-        transform: translateY(1.5rem);
+        transform: translateY(1.25rem);
     }
 }
 
-@keyframes pulse {
-    50% {
-        opacity: 0.35;
-    }
-}
-
-/* Revela os elementos conforme entram na tela, só com CSS
-   (animação guiada pela rolagem), onde o navegador suporta. */
 @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-        .reveal {
-            animation: reveal linear both;
+        .option,
+        .steps li,
+        .features li,
+        .list li,
+        .mock,
+        .certificate {
+            animation: rise linear both;
             animation-timeline: view();
-            animation-range: entry 0% entry 40%;
+            animation-range: entry 0% entry 35%;
         }
     }
 }
@@ -415,7 +376,6 @@ em {
     *::before,
     *::after {
         animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
 }

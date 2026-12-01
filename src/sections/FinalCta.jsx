@@ -1,20 +1,15 @@
 import React from 'react';
-import { FaMapMarkerAlt } from 'react-icons/fa';
 import WhatsAppButton from '../components/WhatsAppButton';
-import { company } from '../data/site';
 
 const FinalCta = () => (
-    <section className="final-cta dark" aria-labelledby="cta-titulo">
+    <section className="final-cta" aria-labelledby="cta-titulo">
         <div className="container final-cta__inner">
+            <p className="eyebrow">Vamos começar?</p>
             <h2 id="cta-titulo">
-                Pronto para transformar seu óleo em <em>crédito?</em>
+                A primeira coleta <span className="accent">começa com uma mensagem.</span>
             </h2>
-            <p>Agende a primeira coleta agora. Os recipientes são por nossa conta.</p>
-            <WhatsAppButton variant="accent">Agendar coleta grátis</WhatsAppButton>
-            <p className="final-cta__coverage">
-                <FaMapMarkerAlt aria-hidden="true" />
-                {company.coverage}
-            </p>
+            <p className="final-cta__lead">Recipientes por nossa conta. Coleta em até 48h.</p>
+            <WhatsAppButton variant="light">Agendar coleta</WhatsAppButton>
         </div>
     </section>
 );

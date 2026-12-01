@@ -1,28 +1,25 @@
 import React from 'react';
 import SectionTitle from '../components/SectionTitle';
-import WhatsAppButton from '../components/WhatsAppButton';
 import { paymentOptions } from '../data/site';
 
 const Payment = () => (
-    <section className="section section--tint" aria-labelledby="pagamento-titulo">
+    <section id="formas-de-receber" className="section section--tint" aria-labelledby="receber-titulo">
         <div className="container">
             <SectionTitle
-                id="pagamento-titulo"
+                id="receber-titulo"
+                align="center"
                 eyebrow="Formas de receber"
-                title="Você escolhe como receber pelo óleo"
-                lead="O crédito na Espaço do Gourmet é a opção que mais rende, mas não é a única."
+                title="Seu óleo usado"
+                accent="vira valor."
+                lead="A cada coleta, você escolhe como quer receber. E pode combinar as opções."
             />
 
-            <ul className="payment">
-                {paymentOptions.map(({ id, featured, tag, title, value, text, action, message }) => (
-                    <li key={id} className="payment__card reveal" data-featured={Boolean(featured)}>
-                        {tag && <span className="payment__tag">{tag}</span>}
+            <ul className="options">
+                {paymentOptions.map(({ id, value, title, text }) => (
+                    <li key={id} id={id} className="option">
+                        <p className="option__value">{value}</p>
                         <h3>{title}</h3>
-                        <p className="payment__value">{value}</p>
                         <p>{text}</p>
-                        <WhatsAppButton message={message} variant={featured ? 'primary' : 'ghost'} icon={false}>
-                            {action}
-                        </WhatsAppButton>
                     </li>
                 ))}
             </ul>

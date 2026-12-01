@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { FaBars, FaTimes } from 'react-icons/fa';
-import { company, navigation } from '../data/site';
+import { FiMenu, FiX } from 'react-icons/fi';
+import { company, navigation, portalUrl } from '../data/site';
 import WhatsAppButton from './WhatsAppButton';
 import '../styles/header.css';
 
@@ -47,15 +47,10 @@ const Header = () => {
                     aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
                     onClick={() => setMenuOpen((open) => !open)}
                 >
-                    {menuOpen ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
+                    {menuOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
                 </button>
 
-                <nav
-                    id="menu-principal"
-                    className="site-nav"
-                    data-open={menuOpen}
-                    aria-label="Navegação principal"
-                >
+                <nav id="menu-principal" className="site-nav" data-open={menuOpen} aria-label="Navegação principal">
                     <ul className="site-nav__list">
                         {navigation.map(({ href, label }) => (
                             <li key={href}>
@@ -65,16 +60,16 @@ const Header = () => {
                             </li>
                         ))}
                     </ul>
-                    <WhatsAppButton className="site-nav__cta">Agendar coleta</WhatsAppButton>
+                    <div className="site-nav__actions">
+                        <a className="site-nav__login" href={portalUrl} target="_blank" rel="noopener">
+                            Entrar
+                        </a>
+                        <WhatsAppButton className="btn--sm">Agendar coleta</WhatsAppButton>
+                    </div>
                 </nav>
             </div>
 
-            <div
-                className="nav-backdrop"
-                data-open={menuOpen}
-                onClick={() => setMenuOpen(false)}
-                aria-hidden="true"
-            />
+            <div className="nav-backdrop" data-open={menuOpen} onClick={() => setMenuOpen(false)} aria-hidden="true" />
         </header>
     );
 };

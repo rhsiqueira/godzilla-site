@@ -49,12 +49,24 @@ const absolute = (file) => (siteUrl ? `${siteUrl}${file}` : file);
 
 // ---------- Dados estruturados (schema.org) ----------
 
+const collectionService = {
+    '@type': 'Service',
+    name: 'Coleta de óleo de cozinha usado',
+    serviceType: 'Coleta e reciclagem de óleo vegetal usado',
+    areaServed: site.company.coverage,
+    audience: { '@type': 'BusinessAudience', name: site.audiences.join(', ') },
+};
+
 const business = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: site.company.name,
+    legalName: site.legal.legalName,
+    taxID: site.legal.cnpj,
+    identifier: { '@type': 'PropertyValue', propertyID: 'CNPJ', value: site.legal.cnpj },
     description: site.seo.description,
-    image: absolute('/foto-luis.jpg'),
+    slogan: 'Seu óleo vira crédito, Pix ou produto de limpeza.',
+    image: [absolute('/hero-cozinha.jpg'), absolute('/god-coleta-poster.jpg')],
     logo: absolute('/LogoSimbolo.png'),
     telephone: '+55 11 94644-7239',
     email: site.contact.email,
@@ -66,16 +78,22 @@ const business = {
     address: { '@type': 'PostalAddress', addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' },
     sameAs: [site.contact.instagramUrl.split('?')[0]],
     knowsAbout: site.seo.topics,
-    makesOffer: {
+    // As três formas de receber pelo óleo, cada uma como uma oferta do serviço de coleta.
+    makesOffer: site.paymentOptions.map((option) => ({
         '@type': 'Offer',
-        itemOffered: {
-            '@type': 'Service',
-            name: 'Coleta de óleo de cozinha usado',
-            serviceType: 'Coleta e reciclagem de óleo vegetal usado',
-            audience: { '@type': 'BusinessAudience', name: site.audiences.join(', ') },
-        },
-    },
+        name: `Coleta de óleo usado com pagamento: ${option.title}`,
+        description: option.text,
+        itemOffered: collectionService,
+    })),
     ...(siteUrl && { url: siteUrl, '@id': `${siteUrl}/#empresa` }),
+};
+
+const webSite = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.company.name,
+    inLanguage: 'pt-BR',
+    ...(siteUrl && { url: `${siteUrl}/`, publisher: { '@id': `${siteUrl}/#empresa` } }),
 };
 
 const faqPage = {
@@ -102,6 +120,7 @@ if (!html.includes('<div id="root"></div>')) {
 
 const headExtras = [
     jsonLd(business),
+    jsonLd(webSite),
     jsonLd(faqPage),
     siteUrl && `<link rel="canonical" href="${siteUrl}/"/>`,
     siteUrl && `<meta property="og:url" content="${siteUrl}/"/>`,

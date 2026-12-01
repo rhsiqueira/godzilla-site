@@ -1,34 +1,31 @@
 import React from 'react';
-import { FaArrowDown, FaCheck } from 'react-icons/fa';
+import { FiArrowRight, FiCheck } from 'react-icons/fi';
 import WhatsAppButton from '../components/WhatsAppButton';
-import { audiences, trackingSteps } from '../data/site';
-
-// Quantas etapas do rastreio ilustrativo aparecem como concluídas.
-const DONE_STEPS = 3;
+import { audiences } from '../data/site';
 
 const Hero = () => (
-    <section id="topo" className="hero dark">
+    <section id="topo" className="hero">
         <div className="container hero__grid">
             <div className="hero__content">
-                <ul className="tags" aria-label="Para quem é">
+                <ul className="chips" aria-label="Para quem é">
                     {audiences.map((audience) => (
                         <li key={audience}>{audience}</li>
                     ))}
                 </ul>
 
                 <h1 className="hero__title">
-                    Seu óleo de cozinha usado <em>vale dinheiro.</em>
+                    Coleta de óleo de cozinha usado <span className="accent">simples do começo ao fim.</span>
                 </h1>
                 <p className="hero__lead">
-                    Coleta de óleo de cozinha usado em São Paulo: buscamos em até 48h, fornecemos os recipientes e pagamos{' '}
-                    <strong>R$ 4 por litro em crédito</strong>. Com certificado de destinação em toda coleta.
+                    Coletamos em até 48h em São Paulo, deixamos os recipientes e você escolhe como receber: crédito, Pix
+                    ou produtos. Tudo acompanhado pelo Portal do Cliente.
                 </p>
 
                 <div className="hero__actions">
-                    <WhatsAppButton variant="accent">Agendar coleta grátis</WhatsAppButton>
-                    <a className="btn btn--outline" href="#como-funciona">
-                        Ver como funciona
-                        <FaArrowDown aria-hidden="true" />
+                    <WhatsAppButton>Agendar coleta</WhatsAppButton>
+                    <a className="link-arrow" href="#portal">
+                        Conhecer o Portal
+                        <FiArrowRight aria-hidden="true" />
                     </a>
                 </div>
             </div>
@@ -36,29 +33,30 @@ const Hero = () => (
             <div className="hero__media">
                 <img
                     className="hero__photo"
-                    src="/foto-luis.jpg"
-                    alt="Coletor da Godzilla, uniformizado, preenchendo o registro de uma coleta dentro do veículo da empresa"
-                    width="739"
-                    height="914"
+                    src="/hero-cozinha.jpg"
+                    alt="Cesto de batatas fritas saindo da fritadeira em uma cozinha profissional"
+                    width="1000"
+                    height="1250"
+                    fetchpriority="high"
                 />
 
-                <aside className="tracking" aria-label="Exemplo de acompanhamento de uma coleta">
-                    <p className="tracking__title">
-                        <span className="pulse" aria-hidden="true" />
-                        Rastreio da coleta
-                    </p>
-                    <ol className="tracking__list">
-                        {trackingSteps.map((step, index) => (
-                            <li key={step} data-done={index < DONE_STEPS} data-current={index === DONE_STEPS}>
-                                <span className="tracking__dot" aria-hidden="true">
-                                    {index < DONE_STEPS && <FaCheck />}
-                                </span>
-                                {step}
-                            </li>
-                        ))}
-                    </ol>
-                    <p className="tracking__note">Exemplo ilustrativo</p>
-                </aside>
+                <div className="float-card float-card--top" aria-hidden="true">
+                    <span className="float-card__icon">
+                        <FiCheck />
+                    </span>
+                    <div>
+                        <strong>Coleta concluída</strong>
+                        <span>150 L · certificado emitido</span>
+                    </div>
+                </div>
+
+                <div className="float-card float-card--bottom" aria-hidden="true">
+                    <span className="float-card__label">Crédito gerado</span>
+                    <strong className="float-card__value">R$ 600</strong>
+                    <span className="float-card__bar">
+                        <span />
+                    </span>
+                </div>
             </div>
         </div>
     </section>

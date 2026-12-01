@@ -5,13 +5,10 @@ import Footer from './components/Footer';
 import WhatsAppFab from './components/WhatsAppFab';
 import Hero from './sections/Hero';
 import Stats from './sections/Stats';
-import HowItWorks from './sections/HowItWorks';
-import Gourmet from './sections/Gourmet';
 import Payment from './sections/Payment';
-import Documentation from './sections/Documentation';
+import HowItWorks from './sections/HowItWorks';
 import Portal from './sections/Portal';
-import Clients from './sections/Clients';
-import Team from './sections/Team';
+import Documentation from './sections/Documentation';
 import Faq from './sections/Faq';
 import FinalCta from './sections/FinalCta';
 
@@ -24,13 +21,10 @@ const App = () => (
         <main id="conteudo">
             <Hero />
             <Stats />
-            <HowItWorks />
-            <Gourmet />
             <Payment />
-            <Documentation />
+            <HowItWorks />
             <Portal />
-            <Clients />
-            <Team />
+            <Documentation />
             <Faq />
             <FinalCta />
         </main>

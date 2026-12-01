@@ -1,6 +1,5 @@
 import React from 'react';
-import { FaInstagram, FaPhoneAlt, FaRegEnvelope, FaWhatsapp } from 'react-icons/fa';
-import { company, contact, messages, navigation, whatsappLink } from '../data/site';
+import { company, contact, legal, messages, navigation, portalUrl, whatsappLink } from '../data/site';
 import '../styles/footer.css';
 
 const Footer = () => (
@@ -8,8 +7,7 @@ const Footer = () => (
         <div className="container site-footer__grid">
             <div className="site-footer__brand">
                 <img src="/LogoNome-branco.svg" alt={company.name} width="100" height="56" />
-                <p>Coleta e reciclagem de óleo de cozinha usado para restaurantes, lanchonetes, padarias e hotéis.</p>
-                <p>{company.coverage}.</p>
+                <p>Coleta e destinação de óleo de cozinha usado para o food service. {company.coverage}.</p>
             </div>
 
             <nav aria-label="Seções da página">
@@ -17,49 +15,45 @@ const Footer = () => (
                 <ul className="site-footer__list">
                     {navigation.map(({ href, label }) => (
                         <li key={href}>
-                            <a href={href} className="site-footer__link">
-                                {label}
-                            </a>
+                            <a href={href}>{label}</a>
                         </li>
                     ))}
                 </ul>
             </nav>
 
             <div>
-                <h2 className="site-footer__title">Canais oficiais</h2>
+                <h2 className="site-footer__title">Contato</h2>
                 <ul className="site-footer__list">
                     <li>
-                        <a
-                            className="site-footer__link"
-                            href={whatsappLink(messages.schedule)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <FaWhatsapp aria-hidden="true" />
-                            {contact.whatsappLabel}
+                        <a href={whatsappLink(messages.schedule)} target="_blank" rel="noopener noreferrer">
+                            WhatsApp {contact.whatsappLabel}
                         </a>
                     </li>
                     <li>
-                        <a className="site-footer__link" href={contact.phoneUrl}>
-                            <FaPhoneAlt aria-hidden="true" />
-                            {contact.phoneLabel}
+                        <a href={contact.phoneUrl}>Telefone {contact.phoneLabel}</a>
+                    </li>
+                    <li>
+                        <a href={contact.emailUrl}>{contact.email}</a>
+                    </li>
+                    <li>
+                        <a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer">
+                            Instagram {contact.instagramLabel}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 className="site-footer__title">Clientes</h2>
+                <ul className="site-footer__list">
+                    <li>
+                        <a href={portalUrl} target="_blank" rel="noopener">
+                            Portal do Cliente
                         </a>
                     </li>
                     <li>
-                        <a className="site-footer__link" href={contact.emailUrl}>
-                            <FaRegEnvelope aria-hidden="true" />
-                            {contact.email}
-                        </a>
-                    </li>
-                    <li>
-                        <a
-                            className="site-footer__link"
-                            href={contact.instagramUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <FaInstagram aria-hidden="true" />
-                            {contact.instagramLabel}
+                        <a href={whatsappLink(messages.portal)} target="_blank" rel="noopener noreferrer">
+                            Solicitar acesso
                         </a>
                     </li>
                 </ul>
@@ -68,7 +62,7 @@ const Footer = () => (
 
         <div className="container site-footer__bottom">
             <p>
-                © {new Date().getFullYear()} {company.name} — Todos os direitos reservados.
+                © {new Date().getFullYear()} {company.name} · CNPJ {legal.cnpj} · São Paulo – SP
             </p>
             <p>
                 Desenvolvimento:{' '}
